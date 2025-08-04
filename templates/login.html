@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Course Registration System{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <!-- Login Card -->
+            <div class="card animate-fade-in-up">
+                <div class="card-header text-center" style="background: var(--gradient-primary);">
+                    <div class="mb-2">
+                        <i class="fas fa-user-circle text-white" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="mb-0 text-white fw-bold">Welcome Back</h4>
+                    <p class="mb-0 text-white-50">Sign in to your account</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label for="user_type" class="form-label fw-semibold">
+                                <i class="fas fa-users me-2 text-primary"></i>User Type
+                            </label>
+                            <select class="form-select form-select-lg" id="user_type" name="user_type" required>
+                                <option value="">Select user type...</option>
+                                <option value="student">
+                                    <i class="fas fa-user-graduate"></i> Student
+                                </option>
+                                <option value="admin">
+                                    <i class="fas fa-user-shield"></i> Administrator
+                                </option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="user_id" class="form-label fw-semibold">
+                                <i class="fas fa-id-card me-2 text-primary"></i>User ID
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="user_id" name="user_id" 
+                                   placeholder="Enter your ID" required>
+                            <div class="form-text">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    <strong>Sample IDs:</strong><br>
+                                    Students: S001, S002, S003<br>
+                                    Admin: A001
+                                </small>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Sample Credentials Card -->
+            <div class="card mt-4 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="card-header text-center" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+                    <h6 class="mb-0 fw-bold text-dark">
+                        <i class="fas fa-info-circle me-2 text-info"></i>Sample Credentials
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="text-center mb-3">
+                                <div class="d-inline-block p-2 rounded-circle mb-2" style="background: var(--gradient-primary);">
+                                    <i class="fas fa-user-graduate text-white"></i>
+                                </div>
+                                <strong class="gradient-text d-block">Students</strong>
+                            </div>
+                            <div class="text-center">
+                                <div class="mb-1">
+                                    <code class="bg-light p-1 rounded">S001</code>
+                                    <small class="d-block text-muted">Alice Johnson</small>
+                                </div>
+                                <div class="mb-1">
+                                    <code class="bg-light p-1 rounded">S002</code>
+                                    <small class="d-block text-muted">Bob Smith</small>
+                                </div>
+                                <div class="mb-1">
+                                    <code class="bg-light p-1 rounded">S003</code>
+                                    <small class="d-block text-muted">Carol Davis</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center mb-3">
+                                <div class="d-inline-block p-2 rounded-circle mb-2" style="background: var(--gradient-success);">
+                                    <i class="fas fa-user-shield text-white"></i>
+                                </div>
+                                <strong class="gradient-text d-block">Admin</strong>
+                            </div>
+                            <div class="text-center">
+                                <div class="mb-1">
+                                    <code class="bg-light p-1 rounded">A001</code>
+                                    <small class="d-block text-muted">Admin User</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Preview -->
+            <div class="card mt-4 animate-fade-in-up" style="animation-delay: 0.4s;">
+                <div class="card-header text-center" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                    <h6 class="mb-0 fw-bold text-dark">
+                        <i class="fas fa-star me-2 text-warning"></i>What You Can Do
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6 mb-3">
+                            <i class="fas fa-book text-primary mb-2" style="font-size: 1.5rem;"></i>
+                            <p class="small mb-0">Browse Courses</p>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <i class="fas fa-plus text-success mb-2" style="font-size: 1.5rem;"></i>
+                            <p class="small mb-0">Register</p>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <i class="fas fa-search text-info mb-2" style="font-size: 1.5rem;"></i>
+                            <p class="small mb-0">Search</p>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <i class="fas fa-user-edit text-warning mb-2" style="font-size: 1.5rem;"></i>
+                            <p class="small mb-0">Edit Profile</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Background Decoration -->
+<div class="position-fixed top-0 start-0 w-100 h-100" style="pointer-events: none; z-index: -1;">
+    <div class="position-absolute" style="top: 10%; right: 10%; animation: floating 8s ease-in-out infinite;">
+        <i class="fas fa-graduation-cap text-primary" style="font-size: 4rem; opacity: 0.1;"></i>
+    </div>
+    <div class="position-absolute" style="top: 60%; left: 5%; animation: floating 6s ease-in-out infinite;">
+        <i class="fas fa-book text-success" style="font-size: 3rem; opacity: 0.1;"></i>
+    </div>
+    <div class="position-absolute" style="top: 80%; right: 20%; animation: floating 10s ease-in-out infinite;">
+        <i class="fas fa-user-graduate text-info" style="font-size: 2.5rem; opacity: 0.1;"></i>
+    </div>
+</div>
+{% endblock %} 

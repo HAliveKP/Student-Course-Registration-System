@@ -1,0 +1,111 @@
+{
+  "courses": [
+    {
+      "course_id": "CS101",
+      "name": "Introduction to Computer Science",
+      "instructor": "Dr. Smith",
+      "credits": 3,
+      "max_capacity": 30,
+      "current_enrollment": 1,
+      "description": "Basic programming concepts and problem solving",
+      "enrolled_students": [
+        "S001"
+      ]
+    },
+    {
+      "course_id": "MATH201",
+      "name": "Calculus I",
+      "instructor": "Dr. Johnson",
+      "credits": 4,
+      "max_capacity": 25,
+      "current_enrollment": 0,
+      "description": "Differential calculus and applications",
+      "enrolled_students": []
+    },
+    {
+      "course_id": "ENG101",
+      "name": "English Composition",
+      "instructor": "Prof. Davis",
+      "credits": 3,
+      "max_capacity": 35,
+      "current_enrollment": 0,
+      "description": "Academic writing and critical thinking",
+      "enrolled_students": []
+    },
+    {
+      "course_id": "PHYS101",
+      "name": "Physics I",
+      "instructor": "Dr. Wilson",
+      "credits": 4,
+      "max_capacity": 20,
+      "current_enrollment": 0,
+      "description": "Mechanics, thermodynamics, and waves",
+      "enrolled_students": []
+    },
+    {
+      "course_id": "HIST101",
+      "name": "World History",
+      "instructor": "Prof. Brown",
+      "credits": 3,
+      "max_capacity": 40,
+      "current_enrollment": 0,
+      "description": "Survey of world civilizations",
+      "enrolled_students": []
+    },
+    {
+      "course_id": "CS201",
+      "name": "Advanced Programming",
+      "instructor": "Dr. Brown",
+      "credits": 4,
+      "max_capacity": 25,
+      "current_enrollment": 0,
+      "description": "Advanced programming concepts",
+      "enrolled_students": []
+    },
+    {
+      "course_id": "CS12345",
+      "name": "Java",
+      "instructor": "dr ram",
+      "credits": 3,
+      "max_capacity": 30,
+      "current_enrollment": 0,
+      "description": "basic java prpgraming",
+      "enrolled_students": []
+    }
+  ],
+  "students": [
+    {
+      "student_id": "S001",
+      "name": "Alice Johnson",
+      "email": "alice@university.edu",
+      "major": "Computer Science",
+      "registered_courses": [
+        "CS101"
+      ],
+      "gpa": 0.0
+    },
+    {
+      "student_id": "S002",
+      "name": "Bob Smith",
+      "email": "bob@university.edu",
+      "major": "CS",
+      "registered_courses": [],
+      "gpa": 0.0
+    },
+    {
+      "student_id": "S003",
+      "name": "Carol Davis",
+      "email": "carol@university.edu",
+      "major": "Physics",
+      "registered_courses": [],
+      "gpa": 0.0
+    }
+  ],
+  "admins": [
+    {
+      "admin_id": "A001",
+      "name": "Admin User",
+      "email": "admin@university.edu"
+    }
+  ]
+}

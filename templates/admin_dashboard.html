@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Course Registration System{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2">Welcome, {{ user_name }}!</h2>
+                            <p class="mb-0">Administrator Dashboard - Manage courses and students</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="{{ url_for('add_course') }}" class="btn btn-light">
+                                <i class="fas fa-plus me-2"></i>Add Course
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-book text-primary" style="font-size: 2rem;"></i>
+                    <h3 class="mt-2">{{ courses|length }}</h3>
+                    <p class="text-muted mb-0">Total Courses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-user-graduate text-success" style="font-size: 2rem;"></i>
+                    <h3 class="mt-2">{{ students|length }}</h3>
+                    <p class="text-muted mb-0">Total Students</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-users text-info" style="font-size: 2rem;"></i>
+                    <h3 class="mt-2">{{ courses|selectattr('current_enrollment', 'gt', 0)|list|length }}</h3>
+                    <p class="text-muted mb-0">Active Courses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-line text-warning" style="font-size: 2rem;"></i>
+                    <h3 class="mt-2">{{ courses|sum(attribute='current_enrollment') }}</h3>
+                    <p class="text-muted mb-0">Total Enrollments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Courses Management -->
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-book me-2"></i>Course Management</h5>
+                    <a href="{{ url_for('add_course') }}" class="btn btn-light btn-sm">
+                        <i class="fas fa-plus me-1"></i>Add Course
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if courses %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Course ID</th>
+                                        <th>Course Name</th>
+                                        <th>Instructor</th>
+                                        <th>Credits</th>
+                                        <th>Enrollment</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for course in courses %}
+                                    <tr>
+                                        <td><strong>{{ course.course_id }}</strong></td>
+                                        <td>{{ course.name }}</td>
+                                        <td>{{ course.instructor }}</td>
+                                        <td>{{ course.credits }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if course.is_available() else 'danger' }}">
+                                                {{ course.get_availability_info() }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a href="{{ url_for('edit_course', course_id=course.course_id) }}" 
+                                                   class="btn btn-outline-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a href="{{ url_for('remove_course', course_id=course.course_id) }}" 
+                                                   class="btn btn-outline-danger"
+                                                   onclick="return confirm('Are you sure you want to remove {{ course.name }}? This will also remove all student registrations.')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-book text-muted" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3 text-muted">No courses available</h5>
+                            <p class="text-muted">Add your first course to get started!</p>
+                            <a href="{{ url_for('add_course') }}" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Add Course
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('add_course') }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Add New Course
+                        </a>
+                        <a href="#students-section" class="btn btn-outline-info">
+                            <i class="fas fa-users me-2"></i>View Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Info -->
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>System Info</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <h6 class="text-muted">Courses</h6>
+                            <h4 class="text-primary">{{ courses|length }}</h4>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="text-muted">Students</h6>
+                            <h4 class="text-success">{{ students|length }}</h4>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <h6 class="text-muted">Available</h6>
+                            <h4 class="text-info">{{ courses|selectattr('is_available')|list|length }}</h4>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="text-muted">Full</h6>
+                            <h4 class="text-warning">{{ courses|rejectattr('is_available')|list|length }}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Students Section -->
+    <div class="row" id="students-section">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-users me-2"></i>Student Management</h5>
+                </div>
+                <div class="card-body">
+                    {% if students %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Major</th>
+                                        <th>Courses</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in students %}
+                                    <tr>
+                                        <td><strong>{{ student.student_id }}</strong></td>
+                                        <td>{{ student.name }}</td>
+                                        <td>{{ student.email }}</td>
+                                        <td>{{ student.major }}</td>
+                                        <td>
+                                            <span class="badge bg-primary">{{ student.get_course_count() }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if student.get_course_count() > 0 else 'secondary' }}">
+                                                {{ 'Active' if student.get_course_count() > 0 else 'No Courses' }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-users text-muted" style="font-size: 3rem;"></i>
+                            <h5 class="mt-3 text-muted">No students registered</h5>
+                            <p class="text-muted">Students will appear here once they register for courses.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
